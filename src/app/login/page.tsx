@@ -1,12 +1,24 @@
+import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { AuthForm } from "@/components/auth/AuthForm";
+import { getAuthenticatedActor } from "@/lib/supabase/auth";
 
 async function LoginContent({
   searchParams,
 }: {
   searchParams: Promise<{ next?: string }>;
 }) {
-  const sp = await searchParams;
+  await connection();
+  const [sp, actor] = await Promise.all([
+    searchParams,
+    getAuthenticatedActor(),
+  ]);
+
+  if (actor) {
+    redirect(sp.next || (actor.role === "admin" ? "/admin" : "/dashboard"));
+  }
+
   return <AuthForm nextPath={sp.next} />;
 }
 

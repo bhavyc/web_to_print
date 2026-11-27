@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { startTransition } from "react";
 import { LogOut } from "lucide-react";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 
@@ -12,8 +13,10 @@ export function SignOutButton({ email }: { email: string }) {
       const supabase = createClient();
       await supabase.auth.signOut();
     }
-    router.push("/login");
-    router.refresh();
+    startTransition(() => {
+      router.replace("/login");
+      router.refresh();
+    });
   }
 
   return (

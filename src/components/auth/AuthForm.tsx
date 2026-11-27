@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { startTransition, useState } from "react";
 import { AlertCircle } from "lucide-react";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 
@@ -18,19 +18,11 @@ export function AuthForm({ nextPath }: { nextPath?: string }) {
 
   const supabaseReady = isSupabaseConfigured();
 
-  async function resolveRedirectPath(userId: string) {
-    if (nextPath) return nextPath;
-    try {
-      const supabase = createClient();
-      const { data } = await supabase
-        .from("profiles")
-        .select("role")
-        .eq("id", userId)
-        .single();
-      return data?.role === "admin" ? "/admin" : "/dashboard";
-    } catch {
-      return "/dashboard";
-    }
+  function navigateAfterAuth(dest: string) {
+    startTransition(() => {
+      router.replace(dest);
+      router.refresh();
+    });
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -45,10 +37,10 @@ export function AuthForm({ nextPath }: { nextPath?: string }) {
 
     setLoading(true);
     setMessage(null);
-    const supabase = createClient();
 
     try {
       if (mode === "register") {
+        const supabase = createClient();
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
@@ -58,32 +50,37 @@ export function AuthForm({ nextPath }: { nextPath?: string }) {
         });
         if (error) {
           setMessage({ type: "err", text: error.message });
-        } else if (data.session && data.user) {
-          const dest = await resolveRedirectPath(data.user.id);
-          router.push(dest);
-          router.refresh();
-        } else {
-          setMessage({
-            type: "ok",
-            text: "Account created! Please verify your email address to sign in.",
-          });
+          setLoading(false);
+          return;
         }
-      } else {
-        const { data, error } = await supabase.auth.signInWithPassword({
-          email,
-          password,
+        if (data.session && data.user) {
+          navigateAfterAuth(nextPath || "/dashboard");
+          return;
+        }
+        setMessage({
+          type: "ok",
+          text: "Account created! Please verify your email address to sign in.",
         });
-        if (error) {
-          setMessage({ type: "err", text: error.message });
-        } else if (data.user) {
-          const dest = await resolveRedirectPath(data.user.id);
-          router.push(dest);
-          router.refresh();
-        }
+        setLoading(false);
+        return;
       }
+
+      // Single fast server roundtrip: signs in, sets SSR cookies, and resolves role
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setMessage({ type: "err", text: data.error || "Invalid login credentials" });
+        setLoading(false);
+        return;
+      }
+
+      navigateAfterAuth(nextPath || data.redirectTo || "/dashboard");
     } catch {
       setMessage({ type: "err", text: "Authentication error occurred." });
-    } finally {
       setLoading(false);
     }
   }
@@ -187,10 +184,12 @@ export function AuthForm({ nextPath }: { nextPath?: string }) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl bg-[#2D6A4F] py-3 text-sm font-semibold text-white hover:bg-[#214E3A] transition-colors cursor-pointer"
+            className="w-full rounded-xl bg-[#2D6A4F] py-3 text-sm font-semibold text-white hover:bg-[#214E3A] transition-colors cursor-pointer disabled:opacity-70"
           >
             {loading
-              ? "Authenticating..."
+              ? mode === "signin"
+                ? "Signing in & loading workspace..."
+                : "Creating account..."
               : mode === "signin"
                 ? "Sign In"
                 : "Create Account"}

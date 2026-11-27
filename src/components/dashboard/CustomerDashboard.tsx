@@ -144,8 +144,10 @@ export function CustomerDashboard({
     o.proofs?.some((p) => p.status === "pending_review" || p.status === "changes_requested")
   );
 
-  // Keep order list fresh even when Next.js <Activity> resumes this route
+  // Only fetch orders client-side if a newly placed order isn't in the SSR payload yet
   useEffect(() => {
+    if (!highlightOrder) return;
+    if (initialOrders.some((o) => o.order_number === highlightOrder)) return;
     let cancelled = false;
     fetch("/api/orders", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
@@ -158,7 +160,7 @@ export function CustomerDashboard({
     return () => {
       cancelled = true;
     };
-  }, [highlightOrder]);
+  }, [highlightOrder, initialOrders]);
 
   async function refreshOrders() {
     const res = await fetch("/api/orders", { cache: "no-store" });

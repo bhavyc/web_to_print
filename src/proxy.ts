@@ -2,8 +2,9 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 /**
- * Next.js 16 Proxy convention (replaces middleware.ts).
- * Refreshes Supabase Auth JWT cookies and protects /dashboard and /admin routes.
+ * Next.js 16 Proxy convention (optimistic session cookie gate).
+ * Full verified authorization (getUser() + profiles.role) runs inside
+ * Server Components (/dashboard, /admin) and API Route Handlers.
  */
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({
@@ -34,28 +35,17 @@ export async function proxy(request: NextRequest) {
     },
   });
 
+  // Optimistic local JWT session read avoids an extra remote auth roundtrip on every navigation
   const {
-    data: { user },
-  } = await supabase.auth.getUser();
+    data: { session },
+  } = await supabase.auth.getSession();
 
   const pathname = request.nextUrl.pathname;
 
-  if (!user && (pathname.startsWith("/dashboard") || pathname.startsWith("/admin"))) {
+  if (!session && (pathname.startsWith("/dashboard") || pathname.startsWith("/admin"))) {
     const loginUrl = new URL("/login", request.url);
     loginUrl.searchParams.set("next", pathname);
     return NextResponse.redirect(loginUrl);
-  }
-
-  if (user && pathname.startsWith("/admin")) {
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("role")
-      .eq("id", user.id)
-      .single();
-
-    if (profile?.role !== "admin") {
-      return NextResponse.redirect(new URL("/dashboard", request.url));
-    }
   }
 
   return response;
