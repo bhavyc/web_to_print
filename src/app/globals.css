@@ -1,26 +1,83 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-stone: #f2ede4;
+  --bg-paper: #faf8f4;
+  --bg-obsidian: #0e1012;
+  --fg-ink: #111315;
+  --fg-muted: #5a5852;
+  --accent-forest: #245c43;
+  --accent-forest-bright: #347d5c;
+  --accent-copper: #c07a38;
+  --border-hairline: #dfd8cc;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-stone);
+  --color-foreground: var(--fg-ink);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-stone);
+  color: var(--fg-ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Precision drafting grid for calculator & studio artboards */
+.bg-drafting-grid {
+  background-image:
+    linear-gradient(to right, rgba(17, 19, 21, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 19, 21, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Dark cutting-mat grid for the print studio canvas */
+.bg-cutting-mat {
+  background-color: #16191d;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px, 16px 16px, 80px 80px, 80px 80px;
+}
+
+/* Subtle paper dot grain */
+.bg-press-dots {
+  background-image: radial-gradient(rgba(17, 19, 21, 0.08) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(17, 19, 21, 0.2);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(17, 19, 21, 0.38);
 }
