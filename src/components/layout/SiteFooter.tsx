@@ -84,7 +84,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-white/10 pt-6 font-mono text-[11px] text-[#8E8980]">
-          <span>© 2026 DIGITAL HEROES · PRD LEVEL 2 IMPLEMENTATION</span>
+          <span>© 2026 DIGITAL HEROES PRESS · CUSTOM WEB-TO-PRINT PLATFORM</span>
           <span>BOUTIQUE-INDUSTRIAL · SERVER-SIDE 300 DPI RIP · XERO-READY</span>
         </div>
       </div>

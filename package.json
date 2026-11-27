@@ -1,6 +1,6 @@
 {
-  "name": "assign",
-  "version": "0.1.0",
+  "name": "digital-heroes-press",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
