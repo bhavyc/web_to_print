@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  ArrowUpRight,
   CheckCircle2,
   FileSpreadsheet,
   Lock,
@@ -81,12 +80,6 @@ export default async function HomePage() {
                 >
                   Live Price Calculator
                 </a>
-                <Link
-                  href="/login"
-                  className="inline-flex items-center gap-1.5 px-3 py-3 font-mono text-xs uppercase tracking-wider text-[#C07A38] hover:text-[#E09B56] transition-colors"
-                >
-                  Demo Accounts <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
               </div>
 
               {/* Technical Trust Strip */}
@@ -201,7 +194,7 @@ export default async function HomePage() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
             <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#245C43] font-semibold">
-              § 01 · SIX DIVISIONS, ONE PLATFORM
+              01 · SIX DIVISIONS, ONE PLATFORM
             </span>
             <h2 className="mt-1.5 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#111315]">
               Product{" "}
@@ -212,8 +205,8 @@ export default async function HomePage() {
             </h2>
           </div>
           <p className="max-w-md text-sm text-[#5A5852]">
-            Six equal-weight manufacturing lines powered by parameter-driven
-            product specs — zero SKU bloat.
+            Custom-sized across six specialist print lines with instant live
+            pricing and industrial-grade substrates.
           </p>
         </div>
 
@@ -288,7 +281,7 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 max-w-2xl">
             <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#245C43] font-semibold">
-              § 02 · TRANSPARENT TRANSACTIONAL PRICING
+              02 · INSTANT PRICING
             </span>
             <h2 className="mt-1.5 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#111315]">
               Instant{" "}
@@ -319,7 +312,7 @@ export default async function HomePage() {
         <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#245C43] font-semibold">
-              § 03 · PRODUCTION SPECIMENS
+              03 · PRODUCTION SPECIMENS
             </span>
             <h2 className="mt-1.5 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#111315]">
               Gallery of{" "}

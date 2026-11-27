@@ -263,7 +263,7 @@ export function CustomerDashboard({
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-2xl border border-[#DDD6CA] bg-[#FAF8F5] p-6">
         <div>
           <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#2D6A4F]">
-            CUSTOMER WORKSPACE · ROLE ISOLATED
+            CUSTOMER PORTAL
           </span>
           <h1 className="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold text-[#111315]">
             Welcome, {profile.full_name || profile.email}
@@ -429,8 +429,7 @@ export function CustomerDashboard({
                   {/* Customer Actions: View Proof, Download VAT Invoice, One-Click Reorder */}
                   <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#EAE4D9] pt-3">
                     <span className="font-mono text-[10px] text-[#5B5A55]">
-                      Note: Internal production print files are restricted to
-                      press operators.
+                      Payment: {order.payment_status.toUpperCase()} · Invoice ready
                     </span>
                     <div className="flex flex-wrap items-center gap-2">
                       {latestProof?.status === "pending_review" && (

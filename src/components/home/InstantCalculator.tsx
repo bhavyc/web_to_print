@@ -123,7 +123,7 @@ export function InstantCalculator({
           <div className="flex items-start justify-between gap-4">
             <div>
               <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#245C43] font-semibold">
-                {division?.badge_code} · DYNAMIC PARAMETER ENGINE
+                {division?.badge_code} · LIVE SPEC CONFIGURATOR
               </span>
               <h3 className="mt-1 font-display text-2xl font-bold text-[#111315]">
                 {product.name}

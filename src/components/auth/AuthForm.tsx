@@ -130,7 +130,7 @@ export function AuthForm({ nextPath }: { nextPath?: string }) {
       <div className="rounded-2xl border border-[#DDD6CA] bg-[#FAF8F5] p-6 sm:p-8 shadow-sm space-y-6">
         <div>
           <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#2D6A4F]">
-            SECURE ROLE-SEPARATED ACCESS
+            ACCOUNT ACCESS
           </span>
           <h1 className="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold text-[#111315]">
             {mode === "signin" ? "Sign in to Digital Heroes" : "Create Customer Account"}
@@ -235,15 +235,14 @@ export function AuthForm({ nextPath }: { nextPath?: string }) {
         </form>
       </div>
 
-      {/* Evaluator Quick-Access Panel (§15 Test Credentials) */}
+      {/* Quick-Access Demo Panel */}
       <div className="rounded-2xl border border-[#DDD6CA] bg-[#111315] p-5 text-[#FAF8F5] space-y-3">
         <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#B97A3D]">
           <KeyRound className="h-3.5 w-3.5" />
-          Evaluation Demo Accounts (1-Click Sign In)
+          Quick Demo Sign In
         </div>
         <p className="text-xs text-[#A8A39A]">
-          Seeds the 6 divisions & provisions verified Customer and Admin test
-          accounts in your connected Supabase project.
+          Explore the full Customer or Production Admin experience with 1 click.
         </p>
         <div className="grid grid-cols-2 gap-2.5 pt-1">
           <button

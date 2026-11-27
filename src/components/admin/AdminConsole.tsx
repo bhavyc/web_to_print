@@ -688,7 +688,7 @@ export function AdminConsole({
                 {analytics.summary.totalUsers}
               </div>
               <span className="font-mono text-[11px] text-[#2D6A4F]">
-                Role-separated DB
+                Customers &amp; Operators
               </span>
             </div>
           </div>
@@ -732,7 +732,7 @@ export function AdminConsole({
             <div className="rounded-2xl border border-[#DDD6CA] bg-[#FAF8F5] p-5 space-y-4">
               <h2 className="flex items-center gap-2 font-[family-name:var(--font-display)] text-base font-bold">
                 <Mail className="h-4 w-4 text-[#2D6A4F]" />
-                Email Notification Log (§13)
+                Email Notification Log
               </h2>
               <div className="space-y-2 max-h-64 overflow-y-auto">
                 {analytics.recentEmails.length === 0 ? (

@@ -83,7 +83,7 @@ export function MobileNavDrawer({
                   onClick={() => setOpen(false)}
                   className="rounded-xl bg-[#245C43] px-4 py-2.5 text-center text-xs font-semibold text-white"
                 >
-                  Sign In / Demo Accounts
+                  Sign In / Register
                 </Link>
               )}
             </div>

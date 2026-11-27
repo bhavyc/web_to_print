@@ -630,7 +630,7 @@ export function PrintStudio({
           <div className="rounded-2xl border border-[#DDD6CA] bg-[#FAF8F5] p-5 space-y-5">
             <div>
               <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#B97A3D]">
-                1 · PARAMETER-DRIVEN CONFIGURATOR
+                1 · PRODUCT SPECIFICATION
               </span>
               <h1 className="mt-1 font-[family-name:var(--font-display)] text-xl font-bold text-[#111315]">
                 {product.name}
@@ -1337,7 +1337,7 @@ export function PrintStudio({
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#B97A3D]">
-                    SERVER-SIDE VARIABLE-DATA ENGINE
+                    VARIABLE-DATA BATCH MERGE
                   </span>
                   <h2 className="font-[family-name:var(--font-display)] text-base font-bold text-[#111315]">
                     CSV Batch Merge & Per-Row Shrink-to-Fit
@@ -1526,7 +1526,7 @@ export function PrintStudio({
             <div className="flex items-start justify-between border-b border-[#DDD6CA] pb-3">
               <div>
                 <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#2D6A4F]">
-                  TRANSACTIONAL CHECKOUT · NO SUBSCRIPTION
+                  ORDER CHECKOUT
                 </span>
                 <h2 className="font-[family-name:var(--font-display)] text-xl font-bold">
                   Confirm & Issue Proof v1
@@ -1611,10 +1611,10 @@ export function PrintStudio({
                     }`}
                   >
                     <div className="font-semibold text-[#111315]">
-                      PCI Sandbox Card (4242)
+                      Test Card (4242)
                     </div>
                     <div className="font-mono text-[10px] text-[#5B5A55]">
-                      Instant test capture + Xero record
+                      Instant order capture
                     </div>
                   </button>
                   <button
@@ -1630,10 +1630,10 @@ export function PrintStudio({
                     }`}
                   >
                     <div className="font-semibold text-[#111315]">
-                      Stripe Live Checkout
+                      Stripe Checkout
                     </div>
                     <div className="font-mono text-[10px] text-[#5B5A55]">
-                      {stripeEnabled ? "Hosted PCI Session" : "Requires STRIPE_SECRET_KEY"}
+                      {stripeEnabled ? "Hosted card checkout" : "Available with Stripe key"}
                     </div>
                   </button>
                 </div>
