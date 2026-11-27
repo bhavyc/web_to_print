@@ -13,6 +13,12 @@ import { createAdminSupabase } from "@/lib/supabase/server";
  * and evaluation Customer + Admin test accounts exist cleanly in a new Supabase project.
  */
 export async function POST(req: Request) {
+  const configuredSecret = process.env.ADMIN_BOOTSTRAP_KEY;
+  const providedSecret = req.headers.get("x-bootstrap-key");
+  if (!configuredSecret || providedSecret !== configuredSecret) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   const adminDb = createAdminSupabase();
   if (!adminDb) {
     return NextResponse.json(

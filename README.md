@@ -61,6 +61,6 @@ npm run dev
 
 ## Evaluation Test Credentials (§15)
 
-On `/login`, you can click **"Demo Customer"** or **"Demo Admin"** to auto-provision and sign in immediately, or use:
+Sign in at `/login` using the Customer or Admin test credentials:
 - **Customer Account**: `customer@digitalheroes.co.in` / `DemoCustomer2026!`
 - **Admin Account**: `admin@digitalheroes.co.in` / `DemoAdmin2026!`

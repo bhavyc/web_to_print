@@ -5,6 +5,7 @@
 
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
+
 -- ----------------------------------------------------------------------------
 -- 1. Organizations (Scalability §14: corporate / multi-account ordering ready)
 -- ----------------------------------------------------------------------------
