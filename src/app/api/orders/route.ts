@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { z } from "zod";
@@ -332,6 +333,9 @@ export async function POST(req: Request) {
       { status: 201 }
     );
   }
+
+  revalidatePath("/dashboard");
+  revalidatePath("/admin");
 
   return NextResponse.json({ order, proof }, { status: 201 });
 }

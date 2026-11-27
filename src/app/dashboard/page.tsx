@@ -60,11 +60,16 @@ async function DashboardLoader({
     shipping_address: {},
   };
 
+  const orders = (ordersRes.data ?? []) as DashboardOrder[];
+  const designs = (designsRes.data ?? []) as DashboardDesign[];
+  const dashboardKey = `${actor.id}:${orders.map((o) => `${o.id}-${o.status}-${o.proofs?.length ?? 0}`).join(",")}:${designs.length}:${sp.newOrder ?? ""}`;
+
   return (
     <CustomerDashboard
+      key={dashboardKey}
       profile={profile}
-      orders={(ordersRes.data ?? []) as DashboardOrder[]}
-      designs={(designsRes.data ?? []) as DashboardDesign[]}
+      orders={orders}
+      designs={designs}
       highlightOrder={sp.newOrder}
     />
   );

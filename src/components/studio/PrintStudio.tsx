@@ -559,8 +559,7 @@ export function PrintStudio({
         return;
       }
 
-      router.push(`/dashboard?newOrder=${data.order.order_number}`);
-      router.refresh();
+      window.location.assign(`/dashboard?newOrder=${data.order.order_number}`);
     } catch {
       setToast({ type: "err", text: "Network error placing order" });
     } finally {

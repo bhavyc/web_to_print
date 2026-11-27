@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse, type NextRequest } from "next/server";
 import { getCatalogBundle } from "@/lib/catalog/queries";
 import { buildCsvRowPreviewSvg, buildDesignSvg } from "@/lib/designer/svg-builder";
@@ -175,6 +176,9 @@ export async function POST(
     subject: `Reorder ${newOrder.order_number} Placed (Ref ${sourceOrder.order_number})`,
     bodyPreview: `Your one-click reorder of ${config.quantity}x ${product.name} is confirmed. Review Proof v1 to release it to press.`,
   });
+
+  revalidatePath("/dashboard");
+  revalidatePath("/admin");
 
   return NextResponse.json({ order: newOrder, proof }, { status: 201 });
 }

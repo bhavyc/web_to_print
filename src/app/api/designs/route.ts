@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCatalogBundle } from "@/lib/catalog/queries";
@@ -125,6 +126,7 @@ export async function POST(req: Request) {
     if (error) {
       return NextResponse.json({ error: error.message }, { status: 500 });
     }
+    revalidatePath("/dashboard");
     return NextResponse.json({ design: data, readiness });
   }
 
@@ -138,5 +140,6 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
+  revalidatePath("/dashboard");
   return NextResponse.json({ design: data, readiness }, { status: 201 });
 }

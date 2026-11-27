@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   AlertTriangle,
   Bookmark,
@@ -144,8 +144,24 @@ export function CustomerDashboard({
     o.proofs?.some((p) => p.status === "pending_review" || p.status === "changes_requested")
   );
 
+  // Keep order list fresh even when Next.js <Activity> resumes this route
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/orders", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data?.orders) {
+          setOrders(data.orders as DashboardOrder[]);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [highlightOrder]);
+
   async function refreshOrders() {
-    const res = await fetch("/api/orders");
+    const res = await fetch("/api/orders", { cache: "no-store" });
     if (res.ok) {
       const data = await res.json();
       setOrders(data.orders ?? []);
